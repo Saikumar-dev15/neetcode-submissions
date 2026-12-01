@@ -18,4 +18,30 @@ def sliding_window(arr, k):             #Fixed Sliding Window...
 arr = [2, 1, 5, 1, 3, 2]
 k=3
 
-print(sliding_window(arr, k))
+#print(sliding_window(arr, k))
+
+
+# Variable Sliding windows
+
+def min_subarray(arr, target):
+    left = 0
+    window_sum = 0
+    min_sum = float('inf')
+    
+    for right in range (len(arr)):
+        window_sum += arr[right]
+        
+        while window_sum >= target:
+            min_sum = min(min_sum , right-left+1)
+            window_sum -= arr[left]
+            left += 1
+            
+    if min_sum == float('inf'):
+        return 0 
+    
+    return min_sum
+
+arr = [2,3,1,2,4,3]
+target = 7
+
+print(min_subarray(arr, target))
